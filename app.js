@@ -548,10 +548,10 @@ async function askGemini() {
   const settings = loadSettings();
   if (!settings.geminiKey) { $("gemini-out").textContent = "No Gemini key set. Add a free key in Settings first — nothing is faked without one."; return; }
   if (!currentBug) { $("gemini-out").textContent = "Run the pipeline on a bug first."; return; }
-  $("gemini-out").textContent = "Asking Gemini (gemini-2.5-flash)…";
+  $("gemini-out").textContent = "Asking Gemini (gemini-3.8-flash)…";
   const prompt = `You are fixing a Python bug. Traceback:\n${currentBug.traceback}\n\nBuggy file ${currentBug.file}:\n${currentBug.sourceBefore.join("\n")}\n\nReply with ONLY a unified diff for the minimal fix, no explanation.`;
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(settings.geminiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),

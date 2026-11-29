@@ -199,3 +199,11 @@ def test_pr_body_contains_reproduction_and_tests():
     assert "bug1_pagination.py" in body
     assert "PASS test_page_1_returns_first_items" in body
     assert "http" not in body  # no fake PR link anywhere in the body
+
+
+def test_gemini_suggestion_calls_the_current_model_only():
+    app_js = (PROJECT / "app.js").read_text(encoding="utf-8")
+    assert "models/gemini-3.8-flash:generateContent" in app_js
+    assert "Asking Gemini (gemini-3.8-flash)" in app_js
+    for dead in ("gemini-2.5-flash", "gemini-2.0-flash", "gemini-3.5-flash"):
+        assert dead not in app_js, f"app.js must not call retired model {dead}"

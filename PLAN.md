@@ -13,7 +13,7 @@
 ## 2. Stack (versions verified 23 Nov 2026)
 - Frontend: plain HTML/CSS/JS, no framework, no build step — the app opens from `file://` or any static host. JetBrains Mono via Google Fonts (system mono fallback offline).
 - Engine: Python 3.11+ (latest stable 3.15.2, 25 Oct 2026; local VM runs 3.12.3), pytest 9.2.0 (27 Oct 2026), standard library only (`urllib`, `subprocess`, `difflib`) — zero third-party dependencies, so the engine runs anywhere Python runs.
-- Model (optional): Gemini API, `gemini-2.5-flash` — free tier, key supplied by the user in Settings, stored in `localStorage` only, never sent anywhere except Google's API.
+- Model (optional): Gemini API, `gemini-3.8-flash`, free tier, current stable Flash model (verified 29 Nov 2026 against Google's Gemini API release notes), key supplied by the user in Settings, stored in `localStorage` only, never sent anywhere except Google's API.
 - PRs: GitHub REST API v3 over `urllib` (engine) / `fetch` (browser). No PyGithub dependency.
 - Reproduction sandbox: isolated subprocess with a 30 s timeout, a copied repo tree (never the user's working tree), no network, no shell. Docker is the v2 upgrade; subprocess-with-timeout is the honest v1.
 
